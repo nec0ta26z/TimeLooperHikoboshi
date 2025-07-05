@@ -4,6 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - wall_r
+  - wall_l
   - wall
   - Enemy
   - Body
@@ -11,12 +13,12 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Enemy
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Player
+  - right_wall
+  - bullet
   - 
   - 
   - 

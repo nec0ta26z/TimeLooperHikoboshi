@@ -5,6 +5,7 @@ public class Enemy_attack : MonoBehaviour
 {
     public GameObject Prehub_bullet;
     float power, interval, offset;
+    bool attack=false;
 
     private void Start()
     {
@@ -12,13 +13,28 @@ public class Enemy_attack : MonoBehaviour
         offset = 1f; //オフセット
     }
 
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("wall_r"))
+        {
+            attack = true;
+        }
+        else if(other.CompareTag("wall_l"))
+        {
+            attack = false;
+        }
+    }
+
     void Update()
     {
-        interval += Time.deltaTime;
-        if (interval >= 2) //周期
+        if (attack==true)
         {
-            for (int i=1; i<6; i++) Invoke("Gun", i/10f);
-            interval = 0;
+            interval += Time.deltaTime;
+            if (interval >= 2) //周期
+            {
+                for (int i = 1; i < 6; i++) Invoke("Gun", i / 10f);
+                interval = 0;
+            }
         }
     }
 

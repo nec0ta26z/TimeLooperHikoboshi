@@ -19,8 +19,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        transform.Translate(transform.right * 2f * Time.deltaTime);
         var key = Keyboard.current;
-
             if (key.wKey.wasPressedThisFrame)
             {
                 rb.AddForce(up);

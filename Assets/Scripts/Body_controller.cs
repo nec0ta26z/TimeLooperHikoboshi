@@ -4,7 +4,7 @@ public class Body_controller : MonoBehaviour
 {
     public int id;
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.tag == "Player")
         {

@@ -13,6 +13,14 @@ public class Enemy_move : MonoBehaviour
         first_position = transform.position; //‰ŠúˆÊ’u‚Ìİ’è
     }
 
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.gameObject.CompareTag("bullet")) //’e‚ÆÚG
+        {
+            Destroy(this.gameObject); //“G‚ğÁ‚·
+        }
+    }
+
     private void Update()
     {
         float new_y = first_position.y + Mathf.Sin( Time.time * speed ) * range;

@@ -59,15 +59,12 @@ public class PlayerController : MonoBehaviour
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.tag == "Body")
+        else if (other.gameObject.tag == "Body")
         {
             Debug.Log("Got body");
         }
     }
+
 
 
 }

@@ -54,10 +54,18 @@ public class PlayerController : MonoBehaviour
 
             if (body.instance != null)
             {
-                body.instance.AddDeadBody(transform.position, transform.rotation);
+                body.instance.RegisterNewDeadBody(transform.position, transform.rotation);
             }
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Body")
+        {
+            Debug.Log("Got body");
         }
     }
 

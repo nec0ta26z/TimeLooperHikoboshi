@@ -1,6 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
+public class DeadBodyData {
+    public int id;
+    public Vector3 position;
+    public Quaternion rotation;
+    public bool isActive;
+}
 public class body : MonoBehaviour
 {
     public static body instance;
@@ -8,9 +15,9 @@ public class body : MonoBehaviour
     // 死体プレハブをインスペクターから設定
     public GameObject deadBodyPrefab;
 
-    // 死体の位置と回転を記憶しておくためのリスト
-    private List<Vector3> deadBodyPositions = new List<Vector3>();
-    private List<Quaternion> deadBodyRotations = new List<Quaternion>();
+    private List<DeadBodyData> deadBodyRegistry = new List<DeadBodyData>();
+    // 次に割り当てるユニークID
+    private static int nextId = 0;
 
     void Awake()
     {
@@ -34,21 +41,42 @@ public class body : MonoBehaviour
     }
 
     // 新しい死体の情報をリストに追加するメソッド
-    public void AddDeadBody(Vector3 position, Quaternion rotation)
+    public void RegisterNewDeadBody(Vector3 position, Quaternion rotation)
     {
-        deadBodyPositions.Add(position);
-        deadBodyRotations.Add(rotation);
+        var newData = new DeadBodyData
+        {
+            id = nextId,
+            position = position,
+            rotation = rotation,
+            isActive = true // 最初は必ずアクティブ
+        };
+
+        deadBodyRegistry.Add(newData);
+        nextId++; // 次のIDを準備
+    }
+
+    public void DeactivateDeadBody(int id)
+    {
+        // リストから該当するIDのデータを検索
+        DeadBodyData data = deadBodyRegistry.Find(d => d.id == id);
+        if (data != null)
+        {
+            data.isActive = false;
+        }
     }
 
     // シーンがロードされたときに実行されるメソッド
     void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
     {
         // 記憶しているすべての死体を再生成する
-        for (int i = 0; i < deadBodyPositions.Count; i++)
+        foreach (var data in deadBodyRegistry)
         {
-            if (deadBodyPrefab != null)
+            if (data.isActive)
             {
-                Instantiate(deadBodyPrefab, deadBodyPositions[i], deadBodyRotations[i]);
+                // 死体を生成
+                GameObject body = Instantiate(deadBodyPrefab, data.position, data.rotation);
+                // 生成した死体にIDを設定
+                body.GetComponent<Body_controller>().id = data.id;
             }
         }
     }

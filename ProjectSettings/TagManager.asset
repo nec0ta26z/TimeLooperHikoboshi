@@ -7,6 +7,8 @@ TagManager:
   - wall_r
   - wall_l
   - wall
+  - Enemy
+  - Body
   layers:
   - Default
   - TransparentFX

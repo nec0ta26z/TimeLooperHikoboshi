@@ -1,10 +1,13 @@
+using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
     public Vector3 up = new Vector3(0, 3f, 0);
     public Vector3 front = new Vector3(3f, 0, 0);
+    public GameObject bodyPrefab;
     Rigidbody rb;
 
 
@@ -37,5 +40,34 @@ public class PlayerController : MonoBehaviour
 
         if (key.wKey.wasReleasedThisFrame || key.sKey.wasReleasedThisFrame) rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, 0);
         if (key.dKey.wasReleasedThisFrame || key.aKey.wasReleasedThisFrame) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+
+        
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Enemy")
+        {
+            Debug.Log("hit");
+
+            Vector3 here = this.transform.position;
+
+            if (body.instance != null)
+            {
+                body.instance.RegisterNewDeadBody(transform.position, transform.rotation);
+            }
+
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Body")
+        {
+            Debug.Log("Got body");
+        }
+    }
+
+
 }

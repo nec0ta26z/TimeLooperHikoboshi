@@ -159,6 +159,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Prehub_bullet: {fileID: 4941728705112730552, guid: 728db90d10271d04685fc49c61ba52bc, type: 3}
+  attackMode: 1
 --- !u!114 &-7561203361418354066
 MonoBehaviour:
   m_ObjectHideFlags: 0

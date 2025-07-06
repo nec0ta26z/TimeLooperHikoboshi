@@ -42,7 +42,7 @@ public class Enemy_attack : MonoBehaviour
                     interval += Time.deltaTime;
                     if (interval >= 2) //����
                     {
-                        for (int i = 1; i < 6; i++) Invoke("Gun", i / 10f);
+                        for (int i = 1; i < 6; i++) Invoke("Gun_1", i / 10f);
                         interval = 0;
                     }
                     break;

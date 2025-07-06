@@ -16,5 +16,9 @@ public class Player_Bullet : MonoBehaviour
         {
             Destroy(this.gameObject); //’e‚ğÁ‚·
         }
+        else if (other.gameObject.CompareTag("Enemy")) //“G‚ÆÚG
+        {
+            Destroy(this.gameObject); //’e‚ğÁ‚·
+        }
     }
 }

@@ -9,6 +9,7 @@ TagManager:
   - wall
   - Enemy
   - Body
+  - Goal
   layers:
   - Default
   - TransparentFX

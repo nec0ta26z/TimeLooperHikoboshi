@@ -67,9 +67,9 @@ public class PlayerController : MonoBehaviour
         updateFromGoal();
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.gameObject.tag == "Enemy")
+        if (collision.gameObject.tag == "Enemy_Bullet")
         {
             Debug.Log("hit");
 
@@ -83,7 +83,11 @@ public class PlayerController : MonoBehaviour
             Debug.Log(deadCount);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-        else if (other.gameObject.tag == "Body")
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+
+        if (other.gameObject.tag == "Body")
         {
             Debug.Log("Got body");
             addBulletAmount();

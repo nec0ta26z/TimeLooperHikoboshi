@@ -14,7 +14,6 @@ public class ToGoSelectScene : MonoBehaviour
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayButtonSE();
-            Debug.Log("ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚Æ‚«‚Ì‰¹‚ğÄ¶‚µ‚Ü‚µ‚½B");
         }
         else
         {

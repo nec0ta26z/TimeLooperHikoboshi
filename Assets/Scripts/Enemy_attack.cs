@@ -6,7 +6,7 @@ using UnityEngine;
 public class Enemy_attack : MonoBehaviour
 {
     public GameObject Prehub_bullet;
-    float power, interval, offset;
+    float power, interval = 2, offset;
     public bool attack = false;
     public int attackMode = 0;
     int n = 0;
@@ -42,13 +42,13 @@ public class Enemy_attack : MonoBehaviour
                     interval += Time.deltaTime;
                     if (interval >= 2) //����
                     {
-                        for (int i = 1; i < 6; i++) Invoke("Gun", i / 10f);
+                        for (int i = 1; i < 6; i++) Invoke("Gun_1", i / 10f);
                         interval = 0;
                     }
                     break;
                 case 1:
                     interval += Time.deltaTime;
-                    if (interval >= 0.5)
+                    if (interval >= 1)
                     {
                         for (n = 0; n < 12; n++) Gun_2();
                         interval = 0;

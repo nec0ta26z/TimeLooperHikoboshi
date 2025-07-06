@@ -8,6 +8,7 @@ TagManager:
   - wall_l
   - Enemy
   - Body
+  - Goal
   - Enemy_Bullet
   - Player_Bullet
   layers:

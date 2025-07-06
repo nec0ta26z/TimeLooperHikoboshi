@@ -277,6 +277,7 @@ PrefabInstance:
       propertyPath: Goal
       value: 
       objectReference: {fileID: 1879863194}
+
     - target: {fileID: 5606818247464397330, guid: dd4ec8f02735a4841b472b1cbc9a6512, type: 3}
       propertyPath: player
       value: 
@@ -452,6 +453,62 @@ MonoBehaviour:
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
 --- !u!1001 &1445149467
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.17364809
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533261605258019479, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9018436901888202797, guid: dc75016680702e640936ee496c81c7a9, type: 3}
+      propertyPath: m_Name
+      value: Enemy.Star
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dc75016680702e640936ee496c81c7a9, type: 3}
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2

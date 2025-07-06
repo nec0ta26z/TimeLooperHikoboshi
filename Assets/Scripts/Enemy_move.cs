@@ -35,7 +35,8 @@ public class Enemy_move : MonoBehaviour
 
     private void Update()
     {
-        float new_y = first_position.y + Mathf.Sin( Time.time * speed ) * range;
+        float new_y = first_position.y + Mathf.Sin(Time.time * speed) * range;
         transform.position = new Vector3(first_position.x, new_y, first_position.z); //è„â∫â^ìÆ
     }
+
 }

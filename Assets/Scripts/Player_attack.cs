@@ -54,6 +54,5 @@ public class Player_attack : MonoBehaviour
         {
             Debug.LogWarning("オーディオマネージャーのインスタンスが見つからない");
         }
-
     }
 }

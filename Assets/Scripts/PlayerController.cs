@@ -64,7 +64,14 @@ public class PlayerController : MonoBehaviour
         if (key.wKey.wasReleasedThisFrame || key.sKey.wasReleasedThisFrame) rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, 0);
         if (key.dKey.wasReleasedThisFrame || key.aKey.wasReleasedThisFrame) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
 
-        updateFromGoal();
+        if (Goal != null)
+        {
+            updateFromGoal();
+        }
+        else if (Goal == null)
+        {
+            fromGoal = 0;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)

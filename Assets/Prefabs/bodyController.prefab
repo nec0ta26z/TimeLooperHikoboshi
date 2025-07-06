@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cc5496488b611d49a81275bac476dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  deadBodyPrefab: {fileID: 6744624450184486578, guid: 82efcf3174fce4e4293c4d9b782159d4, type: 3}
+  deadBodyPrefab: {fileID: 9162531877805763074, guid: d65fdb4e1397fc348a48ebc46e7c159e, type: 3}

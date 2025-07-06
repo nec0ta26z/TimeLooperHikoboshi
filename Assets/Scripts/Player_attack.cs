@@ -38,7 +38,7 @@ public class Player_attack : MonoBehaviour
 
     public void Gun(int n)
     {
-        Vector3 spawnPosition = transform.position + new Vector3(offset*Mathf.Cos(n*(Mathf.PI)/6), offset * Mathf.Sin(n * (Mathf.PI) / 6), 0);
+        Vector3 spawnPosition = transform.position + new Vector3(offset*Mathf.Cos(n*(Mathf.PI)/12), offset * Mathf.Sin(n * (Mathf.PI) / 12), 0);
         Vector3 directionAwayFromTarget = (spawnPosition - player.position).normalized; // ターゲットから外側へ向かう方向
         GameObject bullet = Instantiate(Prehub_bullet, spawnPosition, Quaternion.LookRotation(directionAwayFromTarget));
         Rigidbody rb = bullet.GetComponent<Rigidbody>();

@@ -6,10 +6,11 @@ TagManager:
   tags:
   - wall_r
   - wall_l
-  - wall
   - Enemy
   - Body
   - Goal
+  - Enemy_Bullet
+  - Player_Bullet
   layers:
   - Default
   - TransparentFX

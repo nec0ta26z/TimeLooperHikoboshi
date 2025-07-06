@@ -9,7 +9,19 @@ public class PlayerController : MonoBehaviour
     public Vector3 front = new Vector3(3f, 0, 0);
     public GameObject bodyPrefab;
     Rigidbody rb;
+    public static int bulletAmount = 1;
+    public static int deadCount = 0;
+    public static float fromGoal;
 
+    private void addDeadCount()
+    {
+        deadCount++;
+    }
+
+    private void addBulletAmount()
+    {
+        bulletAmount++;
+    }
 
     private void Start()
     {
@@ -56,12 +68,15 @@ public class PlayerController : MonoBehaviour
             {
                 body.instance.RegisterNewDeadBody(transform.position, transform.rotation);
             }
-
+            addDeadCount();
+            Debug.Log(deadCount);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
         else if (other.gameObject.tag == "Body")
         {
             Debug.Log("Got body");
+            addBulletAmount();
+            Debug.Log(bulletAmount);
         }
     }
 

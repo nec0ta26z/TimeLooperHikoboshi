@@ -18,6 +18,18 @@ public class Enemy_move : MonoBehaviour
         if (collision.gameObject.CompareTag("Player_Bullet")) //弾と接触
         {
             Destroy(this.gameObject); //敵を消す
+
+
+            //銃を撃った時の音
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayEnemyDieSE();
+                Debug.Log("敵が死んだ音");
+            }
+            else
+            {
+                Debug.LogWarning("オーディオマネージャーのインスタンスが見つからない");
+            }
         }
     }
 

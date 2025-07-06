@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     private void addDeadCount() //€‚ñ‚¾‰ñ”
     {
         deadCount++;
+
     }
 
     private void addBulletAmount() //e‚Ì”

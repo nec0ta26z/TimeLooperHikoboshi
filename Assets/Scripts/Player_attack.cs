@@ -7,13 +7,13 @@ public class Player_attack : MonoBehaviour
     public GameObject Prehub_bullet;
     float power, offset, interval;
     int n;
-    public Transform player;      // šƒ^[ƒQƒbƒg‚Æ‚È‚é•Ê‚ÌƒIƒuƒWƒFƒNƒgiInspector‚Åİ’èj
+    public Transform player;      // â˜…ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ãªã‚‹åˆ¥ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆInspectorã§è¨­å®šï¼‰
 
 
     private void Start()
     {
-        power = 10f; //’e‘¬
-        offset = 1f; //ƒIƒtƒZƒbƒg(”¼Œa)
+        power = 10f; //å¼¾é€Ÿ
+        offset = 1f; //ã‚ªãƒ•ã‚»ãƒƒãƒˆ(åŠå¾„)
     }
 
     void Update()
@@ -23,7 +23,7 @@ public class Player_attack : MonoBehaviour
         if (key.spaceKey.isPressed)
         {
             interval += Time.deltaTime;
-            if (interval >= 0.3f) //üŠú
+            if (interval >= 0.3f) //å‘¨æœŸ
             {
                 for(int i=0;i<n;i++)
                 {
@@ -38,9 +38,21 @@ public class Player_attack : MonoBehaviour
     public void Gun(int n)
     {
         Vector3 spawnPosition = transform.position + new Vector3(offset*Mathf.Cos(n*(Mathf.PI)/6), offset * Mathf.Sin(n * (Mathf.PI) / 6), 0);
-        Vector3 directionAwayFromTarget = (spawnPosition - player.position).normalized; // ƒ^[ƒQƒbƒg‚©‚çŠO‘¤‚ÖŒü‚©‚¤•ûŒü
+        Vector3 directionAwayFromTarget = (spawnPosition - player.position).normalized; // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‹ã‚‰å¤–å´ã¸å‘ã‹ã†æ–¹å‘
         GameObject bullet = Instantiate(Prehub_bullet, spawnPosition, Quaternion.LookRotation(directionAwayFromTarget));
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.AddForce(directionAwayFromTarget * power, ForceMode.Impulse);
+        rb.AddForce(directionAwayFromTarget * power, ForceMode.Impulse); //å·¦ã¸åŠ é€Ÿã•ã›ã‚‹
+
+        //éŠƒã‚’æ’ƒã£ãŸæ™‚ã®éŸ³
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayGunSE();
+            Debug.Log("éŠƒã®éŸ³");
+        }
+        else
+        {
+            Debug.LogWarning("ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒè¦‹ã¤ã‹ã‚‰ãªã„");
+        }
+
     }
 }

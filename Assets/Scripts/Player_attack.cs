@@ -25,7 +25,7 @@ public class Player_attack : MonoBehaviour
             interval += Time.deltaTime;
             if (interval >= 0.3f) //周期
             {
-                for(int i=0;i<n;i++)
+                for (int i = 0; i < n; i++)
                 {
                     Gun(i);
 
@@ -33,6 +33,7 @@ public class Player_attack : MonoBehaviour
                 interval = 0;
             }
         }
+        else interval = 0.3f;
     }
 
     public void Gun(int n)

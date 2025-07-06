@@ -255,6 +255,8 @@ MonoBehaviour:
   up: {x: 0, y: 200, z: 0}
   front: {x: 200, y: 0, z: 0}
   bodyPrefab: {fileID: 0}
+  Goal: {fileID: 7367488609255694538, guid: 11c64bbad7a46f74694c1024dd8c256a, type: 3}
+  isGoal: 0
 --- !u!54 &4704862582574294817
 Rigidbody:
   m_ObjectHideFlags: 0

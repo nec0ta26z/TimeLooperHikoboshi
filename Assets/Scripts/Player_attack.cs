@@ -6,43 +6,53 @@ public class Player_attack : MonoBehaviour
 {
     public GameObject Prehub_bullet;
     float power, offset, interval;
+    int n;
+    public Transform player;      // â˜…ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ãªã‚‹åˆ¥ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆInspectorã§è¨­å®šï¼‰
+
 
     private void Start()
     {
-        power = 10f; //’e‘¬
-        offset = 1f; //ƒIƒtƒZƒbƒg
+        power = 10f; //å¼¾é€Ÿ
+        offset = 1f; //ã‚ªãƒ•ã‚»ãƒƒãƒˆ(åŠå¾„)
     }
 
     void Update()
     {
+        n = PlayerController.bulletAmount;
         var key = Keyboard.current;
         if (key.spaceKey.isPressed)
         {
             interval += Time.deltaTime;
-            if (interval >= 0.3f) //üŠú
+            if (interval >= 0.3f) //å‘¨æœŸ
             {
-                Gun();
+                for(int i=0;i<n;i++)
+                {
+                    Gun(i);
+
+                }
                 interval = 0;
             }
         }
     }
 
-    public void Gun()
+    public void Gun(int n)
     {
-        Vector3 spawnPosition = transform.position + transform.right * offset;
-        GameObject bullet = Instantiate(Prehub_bullet, spawnPosition, Quaternion.identity); //‰ŠúˆÊ’u‚Ìİ’è
+        Vector3 spawnPosition = transform.position + new Vector3(offset*Mathf.Cos(n*(Mathf.PI)/6), offset * Mathf.Sin(n * (Mathf.PI) / 6), 0);
+        Vector3 directionAwayFromTarget = (spawnPosition - player.position).normalized; // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‹ã‚‰å¤–å´ã¸å‘ã‹ã†æ–¹å‘
+        GameObject bullet = Instantiate(Prehub_bullet, spawnPosition, Quaternion.LookRotation(directionAwayFromTarget));
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.AddForce(Vector3.right * power, ForceMode.Impulse); //¶‚Ö‰Á‘¬‚³‚¹‚é
+        rb.AddForce(directionAwayFromTarget * power, ForceMode.Impulse); //å·¦ã¸åŠ é€Ÿã•ã›ã‚‹
 
-        //e‚ğŒ‚‚Á‚½‚Ì‰¹
+        //éŠƒã‚’æ’ƒã£ãŸæ™‚ã®éŸ³
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayGunSE();
-            Debug.Log("e‚Ì‰¹");
+            Debug.Log("éŠƒã®éŸ³");
         }
         else
         {
-            Debug.LogWarning("ƒI[ƒfƒBƒIƒ}ƒl[ƒWƒƒ[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ªŒ©‚Â‚©‚ç‚È‚¢");
+            Debug.LogWarning("ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒè¦‹ã¤ã‹ã‚‰ãªã„");
         }
+
     }
 }

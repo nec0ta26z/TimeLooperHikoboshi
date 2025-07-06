@@ -2,13 +2,12 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    string wall_tag = "wall";
-
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.CompareTag(wall_tag)) //•Ç‚ÆÚG
+        if (collision.gameObject.CompareTag("MainCamera")) //•Ç‚ÆÚG
         {
-            Destroy(gameObject); //’e‚ğÁ‚·
+            
+            Destroy(this.gameObject); //’e‚ğÁ‚·
         }
     }
 }

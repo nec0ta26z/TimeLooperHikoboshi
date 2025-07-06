@@ -10,7 +10,7 @@ public class Enemy_attack : MonoBehaviour
     private void Start()
     {
         power = 10f; //弾速
-        offset = 1f; //オフセット
+        offset = -1f; //オフセット
     }
 
     void OnTriggerEnter(Collider other)

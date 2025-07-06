@@ -96,6 +96,18 @@ public class Enemy_attack : MonoBehaviour
     IEnumerator ChangeDirectionAfterDelay(Rigidbody rb, float speed, float delay, float angle)
     {
         yield return new WaitForSeconds(delay);
+        if (Prehub_bullet == null)
+        {
+            Debug.LogWarning("方向転換しようとした弾丸が既に破棄されています。", this);
+            yield break; // 既に破棄されている場合はコルーチンを終了
+        }
+
+        Rigidbody rbg = Prehub_bullet.GetComponent<Rigidbody>();
+        if (rbg == null) // Rigidbodyがオブジェクトから外された、または取得できなかった場合
+        {
+            Debug.LogWarning("弾丸からRigidbodyを取得できませんでした。既に破棄されているか、コンポーネントがありません。", Prehub_bullet);
+            yield break;
+        }
         float angleInRadians = angle * Mathf.Deg2Rad;
         float horizontalComponent = speed * Mathf.Cos(angleInRadians);
         float verticalComponent = speed * Mathf.Sin(angleInRadians);
@@ -103,7 +115,7 @@ public class Enemy_attack : MonoBehaviour
         rb.linearVelocity = newDirection;
         if (newDirection != Vector3.zero)
         {
-            rb.transform.rotation = Quaternion.LookRotation(newDirection);
+            rbg.transform.rotation = Quaternion.LookRotation(newDirection);
         }
     }
 }

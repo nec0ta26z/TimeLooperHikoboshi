@@ -5,8 +5,7 @@ using UnityEngine.InputSystem;
 public class Player_attack : MonoBehaviour
 {
     public GameObject Prehub_bullet;
-    float power, offset;
-    bool isSpawning = false;
+    float power, offset, interval;
 
     private void Start()
     {
@@ -17,17 +16,13 @@ public class Player_attack : MonoBehaviour
     void Update()
     {
         var key = Keyboard.current;
-        if (key.spaceKey.wasPressedThisFrame)
+        if (key.spaceKey.isPressed)
         {
-            if (isSpawning)
+            interval += Time.deltaTime;
+            if (interval >= 0.3f) //周期
             {
-                CancelInvoke("Gun"); // 指定したメソッドのInvokeRepeatingを停止
-                isSpawning = false;
-            }
-            else
-            {
-                InvokeRepeating("Gun", 0f, 0.3f); // 0秒後に開始し、その後0.3秒ごとに繰り返す
-                isSpawning = true;
+                Gun();
+                interval = 0;
             }
         }
     }

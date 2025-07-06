@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy.Star
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 57c72e45394a5ab43acf358c03c6cbb9, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 5015415391883453526, guid: 57c72e45394a5ab43acf358c03c6cbb9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

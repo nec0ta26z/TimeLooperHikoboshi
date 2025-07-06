@@ -13,10 +13,10 @@ GameObject:
   - component: {fileID: 3617259219937037580}
   - component: {fileID: 8449593777378485003}
   - component: {fileID: 2506318057312588959}
-  - component: {fileID: -2419804109461660531}
+  - component: {fileID: -8889665413195902235}
   m_Layer: 0
-  m_Name: Bullet
-  m_TagString: bullet
+  m_Name: Player_Bullet
+  m_TagString: Player_Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 4941728705112730552}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -104,7 +104,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -137,7 +137,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-2419804109461660531
+--- !u!114 &-8889665413195902235
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -146,6 +146,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4941728705112730552}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3444ec9e030f61947a7affea46feca87, type: 3}
+  m_Script: {fileID: 11500000, guid: 36b4cef38b69eac4cb631a39cc83b009, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

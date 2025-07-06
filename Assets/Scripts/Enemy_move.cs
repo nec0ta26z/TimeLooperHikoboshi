@@ -15,7 +15,7 @@ public class Enemy_move : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.CompareTag("bullet")) //’e‚ÆÚG
+        if (collision.gameObject.CompareTag("Player_Bullet")) //’e‚ÆÚG
         {
             Destroy(this.gameObject); //“G‚ğÁ‚·
         }

@@ -24,7 +24,6 @@ public class Enemy_move : MonoBehaviour
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayEnemyDieSE();
-                Debug.Log("“G‚ªŽ€‚ñ‚¾‰¹");
             }
             else
             {

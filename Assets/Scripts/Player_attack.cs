@@ -48,7 +48,6 @@ public class Player_attack : MonoBehaviour
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayGunSE();
-            Debug.Log("銃の音");
         }
         else
         {

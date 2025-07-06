@@ -19,7 +19,6 @@ public class BgmManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
-            Debug.Log("BgmManager: 既にインスタンスが存在するため、この新しいBgmManagerを破棄しました。");
         }
         else
         {
@@ -27,14 +26,12 @@ public class BgmManager : MonoBehaviour
             Instance = this;
             // シーンを遷移してもオブジェクトが消えないようにする
             DontDestroyOnLoad(gameObject);
-            Debug.Log("BgmManager: シングルトンとして設定し、DontDestroyOnLoadを適用しました。");
 
             // AudioSourceコンポーネントを取得または追加
             audioSource = GetComponent<AudioSource>();
             if (audioSource == null)
             {
                 audioSource = gameObject.AddComponent<AudioSource>();
-                Debug.LogWarning("BgmManager: AudioSourceコンポーネントがありませんでした。自動で追加しました。", this);
             }
 
             // BGMの初期設定と再生
@@ -43,11 +40,10 @@ public class BgmManager : MonoBehaviour
                 audioSource.clip = backgroundMusicClip;
                 audioSource.loop = true; // BGMをループ再生する
                 audioSource.Play();
-                Debug.Log("BGMを再生しました。");
             }
             else if (backgroundMusicClip == null)
             {
-                Debug.LogWarning("BgmManager: backgroundMusicClipが設定されていません。");
+                Debug.LogWarning("BgmManager: backgroundMusicClipが設定されていません。"); 
             }
         }
     }

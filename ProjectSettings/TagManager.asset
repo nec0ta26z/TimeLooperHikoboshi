@@ -11,6 +11,7 @@ TagManager:
   - Goal
   - Enemy_Bullet
   - Player_Bullet
+  - Enemy_1
   layers:
   - Default
   - TransparentFX

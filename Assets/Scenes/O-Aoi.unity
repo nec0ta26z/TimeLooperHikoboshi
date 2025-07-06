@@ -239,7 +239,7 @@ PrefabInstance:
     - target: {fileID: 619086523103380559, guid: dd4ec8f02735a4841b472b1cbc9a6512, type: 3}
       propertyPath: Goal
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1879863194}
     - target: {fileID: 3138155662290750159, guid: dd4ec8f02735a4841b472b1cbc9a6512, type: 3}
       propertyPath: m_Name
       value: Main Camera
@@ -641,6 +641,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1879863194 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7367488609255694538, guid: 11c64bbad7a46f74694c1024dd8c256a, type: 3}
+  m_PrefabInstance: {fileID: 1998097408194600006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1836053197273828633
 PrefabInstance:
   m_ObjectHideFlags: 0

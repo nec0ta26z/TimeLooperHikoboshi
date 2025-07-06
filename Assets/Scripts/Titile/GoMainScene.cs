@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class ToGoSelectScene : MonoBehaviour
 {
     // シーンをロードするまでの遅延時間
-    public float sceneLoadDelay = 0.3f; // ここで遅延時間を設定します
+    public float sceneLoadDelay = 0.3f; // 遅延時間の設定
 
     public void OnClickToButton()
     {
